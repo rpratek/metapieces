@@ -26,10 +26,23 @@ Partie du Speed Chess Championship 2023, résultat ½-½ selon le fichier. Aux c
 ## La Salle de Bal (sans installation)
 `salle_de_bal/salle_de_bal.html` : une page autonome, à ouvrir d'un double-clic dans un navigateur (connexion Internet nécessaire au premier chargement). Collez une partie (notation française ou anglaise), ouvrez un fichier PGN ou une position FEN, et suivez coup par coup : le Territoire de chaque camp, les pièces actives, la balance des cases conquises, le verdict autour du Roi adverse, le Roi traqué, l'estocade, le Couple Moteur, l'**Indice Métapièce** et sa courbe ; quand le Roi adverse n'a plus de case de fuite, elle cherche le coup de grâce (mat immédiat, échecs possibles, pièce à amener) ou signale que le mat est impossible. Le bouton « Métapièces » nomme les configurations du catalogue (B1 à B13, T1 à T8, S1 à S4) : la coalition qui frappe le Roi adverse, entourée sur l'échiquier, et les Métapièces de structure (batteries, Aqueduc, Trône de la Crête, Convoi Royal, pions liés, paire de Fous). Le bouton « Motifs » dessine la boîte où le Roi adverse est enfermé, les murs, remparts et couloirs, et reconnaît les structures de pions classiques (Carlsbad, pion-dame isolé, Stonewall…) avec leur plan typique ; le code ECO de l'ouverture s'affiche au-dessus des coups. Ces mesures comptent les pièces sans tenir compte de leur valeur : elles indiquent où regarder, elles ne remplacent pas le calcul.
 
-Crédits : règles du jeu par [chess.js](https://github.com/jhlywa/chess.js) (licence BSD) ; codes ECO et noms d'ouvertures par [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) (domaine public, CC0).
+Crédits (Salle de Bal et Atelier du répertoire) : règles du jeu par [chess.js](https://github.com/jhlywa/chess.js) (licence BSD) ; codes ECO et noms d'ouvertures par [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) (domaine public, CC0).
+
+## L'Atelier du répertoire (sans installation)
+`atelier/atelier_repertoire.html` : une page autonome pour construire et comprendre un répertoire d'ouvertures par la coopération des pièces. Elle s'adresse au joueur qui se forme et à son entraîneur.
+
+- **Arborescence** des coups, à déplier et replier ; un coup s'ajoute en cliquant sur l'échiquier ou en le tapant (notation française ou anglaise) ; annotations (!, ?, ?!, « redoutée ») ; mise en ligne principale.
+- **Transpositions** reconnues par la position : un même commentaire pour tous les ordres de coups qui y mènent.
+- **Ce que fait chaque coup**, lu sur l'échiquier : cases gagnées, cases retirées à l'adversaire, cases perdues, cases désormais gardées par un pion ; et, en clair, ce que le coup **construit** (Métapièce du catalogue, case clé, pièce active) et ce qu'il **empêche** chez l'adversaire.
+- **Fiche du répertoire** : pièces maîtresses à surveiller (alerte quand l'une disparaît) et cases clés de chaque camp.
+- **Courbe de la ligne** (Indice Métapièce ou Territoire) et **comparaison de deux variantes**.
+- **Import et export PGN** avec variantes et commentaires (Lichess, ChessBase…). Le répertoire est gardé dans le navigateur : exportez-le régulièrement.
+
+Un exemple est fourni : **l'Espagnole** (fermée, Ouverte, gambit Marshall et anti-Marshall, choix des Noirs), commentée par la lutte de chaque camp contre la construction des Métapièces adverses. Ces mesures comptent les pièces sans tenir compte de leur valeur : elles indiquent où regarder, elles ne remplacent pas le calcul.
 
 ## Contenu du dépôt
 - **`salle_de_bal/`** : la Salle de Bal, page autonome (voir plus haut).
+- **`atelier/`** : l'Atelier du répertoire, page autonome (voir plus haut).
 - **`application/`** : le programme `metapiece_territoire.py` et ses deux tests de validation (`valider_fuites.py`, `valider_fleches.py`).
 - **`exemples/`** : les deux parties, leurs pages HTML et leurs explications.
 - **`recherche/`** : le dossier de recherche (version 2, PDF et Word) et les scripts des mesures, avec leur guide d'utilisation.
