@@ -87,6 +87,20 @@ details>summary{cursor:pointer;color:var(--muted);font-size:.9rem}
   <p>Construire et comprendre un répertoire d’ouvertures par la coopération des pièces : à chaque coup, ce qu’il construit et ce qu’il empêche. Outil associé à l’ouvrage <i>Les Métapièces — Nouveau traité de stratégie</i>, de Richard Pratek (à paraître).</p>
 </header>
 
+<details class="card" id="help" style="margin-top:14px">
+  <summary style="font-family:var(--display);font-size:1.25rem;color:var(--fg)">Premiers pas — comment utiliser l’Atelier</summary>
+  <ol style="margin:10px 0 4px;padding-left:1.3em;line-height:1.6">
+    <li><b>Parcourir l’exemple.</b> L’Espagnole est déjà chargée. Dans l’<b>Arborescence</b> (sous l’échiquier), cliquez sur un coup : l’échiquier se place sur la position. Les flèches ◀ ▶ (ou les touches ← →) avancent et reculent ; ↑ ↓ passent d’une variante à l’autre.</li>
+    <li><b>Lire « Ce coup ».</b> À droite, l’Atelier dit ce que le coup <b>construit</b> (vert), ce qu’il <b>empêche</b> chez l’adversaire (bleu) et ce qu’il <b>cède</b> (rouge). Sur l’échiquier : <b style="color:#2e7d32">+</b> case gagnée, case barrée = retirée à l’adversaire, <b style="color:#b3261e">−</b> case perdue, pastille = case gardée par un pion. Essayez 9.h3 puis 14…g6 dans la ligne principale.</li>
+    <li><b>Comparer deux variantes.</b> Allez au bout d’une ligne, cliquez sur « Épingler cette ligne », puis choisissez une autre variante : les deux courbes se superposent sous l’échiquier.</li>
+    <li><b>Ajouter vos coups.</b> Cliquez sur une pièce puis sur sa case d’arrivée, ou tapez le coup (Cf3, Fb5, 0-0…) et « Jouer ». S’il existe déjà, l’Atelier s’y place ; sinon il crée une nouvelle variante. Écrivez votre plan dans <b>Commentaire</b> ; annotez le coup (!, ?, redoutée).</li>
+    <li><b>Régler la fiche.</b> En bas de page : le nom du répertoire, les <b>pièces maîtresses</b> à surveiller (alerte si l’une disparaît) et les <b>cases clés</b> de chaque camp (entourées en pointillés sur l’échiquier).</li>
+    <li><b>Commencer votre propre répertoire.</b> « Nouveau répertoire vide », ou importez un PGN (variantes et commentaires compris).</li>
+    <li><b>Sauvegarder.</b> Le répertoire reste dans ce navigateur, sur cet appareil. Cliquez régulièrement sur « Exporter en PGN » et gardez le fichier : il se rouvre ici, ou dans Lichess et ChessBase.</li>
+  </ol>
+  <p class="small" style="margin:6px 0 0">Ces mesures comptent les pièces sans tenir compte de leur valeur : elles indiquent où regarder, elles ne remplacent pas le calcul.</p>
+</details>
+
 <div class="grid">
   <div class="boardbox">
     <svg id="board" viewBox="0 0 520 520" role="img" aria-label="Échiquier"></svg>
@@ -998,5 +1012,7 @@ document.getElementById('example').onclick=e=>{ const b=e.currentTarget;
 if(window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>drawBoard());
 
 if(typeof Chess==='undefined'){ document.getElementById('err').textContent='Le module d’échecs n’a pas pu se charger.'; }
-else { if(!restore()) rep=exampleRep(), cur=rep.root; renderFiche(); renderAll(); }
+else { let first=false; if(!restore()){ rep=exampleRep(); cur=rep.root; first=true; }
+  try{ if(first || !localStorage.getItem('atelier_aide_vue')) document.getElementById('help').open=true; localStorage.setItem('atelier_aide_vue','1'); }catch(e){ document.getElementById('help').open=true; }
+  renderFiche(); renderAll(); }
 </script>
