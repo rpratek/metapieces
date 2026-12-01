@@ -83,18 +83,22 @@ details>summary{cursor:pointer;color:var(--muted);font-size:.9rem}
 <div class="wrap">
 <header>
   <h1>Atelier du répertoire</h1>
-  <div id="edition" style="font-size:.8em;font-weight:600;color:#2e7d32;margin:-4px 0 6px">Édition publique (GitHub) — 30 novembre 2026</div>
+  <div id="edition" style="font-size:.8em;font-weight:600;color:#2e7d32;margin:-4px 0 6px">Édition publique (GitHub) — version du 1<sup>er</sup> décembre 2026</div>
   <p>Construire et comprendre un répertoire d’ouvertures par la coopération des pièces : à chaque coup, ce qu’il construit et ce qu’il empêche. Outil associé à l’ouvrage <i>Les Métapièces — Nouveau traité de stratégie</i>, de Richard Pratek (à paraître).</p>
 </header>
 
+<div class="card flag warn" id="exNotice" hidden style="margin-top:14px">Une nouvelle version de l’exemple de l’Espagnole existe (avec la partie modèle Fischer–Filip, Curaçao 1962). Pour la charger, utilisez le bouton « Recharger l’exemple (Espagnole) » en bas de page. Votre répertoire actuel sera remplacé : exportez-le d’abord en PGN si vous voulez le garder.</div>
 <details class="card" id="help" style="margin-top:14px">
   <summary style="font-family:var(--display);font-size:1.25rem;color:var(--fg)">Premiers pas — comment utiliser l’Atelier</summary>
   <ol style="margin:10px 0 4px;padding-left:1.3em;line-height:1.6">
     <li><b>Parcourir l’exemple.</b> L’Espagnole est déjà chargée. Dans l’<b>Arborescence</b> (sous l’échiquier), cliquez sur un coup : l’échiquier se place sur la position. Les flèches ◀ ▶ (ou les touches ← →) avancent et reculent ; ↑ ↓ passent d’une variante à l’autre.</li>
     <li><b>Lire « Ce coup ».</b> À droite, l’Atelier dit ce que le coup <b>construit</b> (vert), ce qu’il <b>empêche</b> chez l’adversaire (bleu) et ce qu’il <b>cède</b> (rouge). Sur l’échiquier : <b style="color:#2e7d32">+</b> case gagnée, case barrée = retirée à l’adversaire, <b style="color:#b3261e">−</b> case perdue, pastille = case gardée par un pion. Essayez 9.h3 puis 14…g6 dans la ligne principale.</li>
+    <li><b>Juger avant de regarder.</b> Dans « Votre jugement », choisissez ±, +=, =, =+ ou ∓ selon ce que vous voyez. L’Indice Métapièce s’affiche alors, et le bouton « Évaluer avec le moteur » donne l’avis de Stockfish. Accords et écarts sont comptés en bas du cadre : c’est ainsi que le jugement s’affine.</li>
     <li><b>Comparer deux variantes.</b> Allez au bout d’une ligne, cliquez sur « Épingler cette ligne », puis choisissez une autre variante : les deux courbes se superposent sous l’échiquier.</li>
     <li><b>Ajouter vos coups.</b> Cliquez sur une pièce puis sur sa case d’arrivée, ou tapez le coup (Cf3, Fb5, 0-0…) et « Jouer ». S’il existe déjà, l’Atelier s’y place ; sinon il crée une nouvelle variante. Écrivez votre plan dans <b>Commentaire</b> ; annotez le coup (!, ?, redoutée).</li>
     <li><b>Régler la fiche.</b> En bas de page : le nom du répertoire, les <b>pièces maîtresses</b> à surveiller (alerte si l’une disparaît) et les <b>cases clés</b> de chaque camp (entourées en pointillés sur l’échiquier).</li>
+    <li><b>Suivre le parcours guidé.</b> Le cadre « Parcours guidé » mène pas à pas à cinq moments clés de la partie modèle Fischer–Filip. À chaque étape : jugez, puis lisez l’explication. C’est la façon la plus simple de commencer.</li>
+    <li><b>Qui peut entrer chez l’autre ?</b> « Mobilité dans le camp adverse » compte les coups possibles vers la moitié adverse de l’échiquier. Dans l’Espagnole, les Noirs sont souvent plus mobiles au début ; la lente construction blanche finit par les dépasser. Choisissez « Mobilité » sous la courbe pour suivre ce basculement le long d’une ligne. Cette mesure est affichée à part : elle n’entre pas dans l’Indice Métapièce.</li>
     <li><b>Commencer votre propre répertoire.</b> « Nouveau répertoire vide », ou importez un PGN (variantes et commentaires compris).</li>
     <li><b>Sauvegarder.</b> Le répertoire reste dans ce navigateur, sur cet appareil. Cliquez régulièrement sur « Exporter en PGN » et gardez le fichier : il se rouvre ici, ou dans Lichess et ChessBase.</li>
   </ol>
@@ -114,7 +118,7 @@ details>summary{cursor:pointer;color:var(--muted);font-size:.9rem}
     <div class="curvebox"><div class="curvecap" id="curvecap">Courbe de la ligne — cliquez pour aller au coup</div>
       <svg id="curve" viewBox="0 0 520 130" role="img" aria-label="Courbe de la ligne"></svg>
       <div class="row" style="margin-top:4px">
-        <div class="seg" id="cmeas"><button data-cm="imt" aria-pressed="true">Indice</button><button data-cm="terr">Territoire</button></div>
+        <div class="seg" id="cmeas"><button data-cm="imt" aria-pressed="true">Indice</button><button data-cm="terr">Territoire</button><button data-cm="mob">Mobilité</button></div>
         <button id="pinBtn">Épingler cette ligne pour comparer</button>
       </div>
       <div class="small" id="curveleg"></div>
@@ -137,6 +141,20 @@ details>summary{cursor:pointer;color:var(--muted);font-size:.9rem}
   </div>
 
   <div class="panel">
+    <div class="card" id="tourCard" hidden>
+      <h2>Parcours guidé</h2>
+      <div id="tourBox"></div>
+    </div>
+    <div class="card">
+      <h2>Votre jugement</h2>
+      <p class="small" style="margin:0 0 6px">Jugez la position vous-même, puis confrontez votre jugement à l’Indice Métapièce et au moteur : c’est ainsi que le jugement s’affine.</p>
+      <div class="seg" id="judge"><button data-j="±" title="Blancs nettement mieux">±</button><button data-j="+=" title="Blancs un peu mieux">+=</button><button data-j="=" title="Égalité">=</button><button data-j="=+" title="Noirs un peu mieux">=+</button><button data-j="∓" title="Noirs nettement mieux">∓</button></div>
+      <p class="small" style="margin:4px 0 6px">± Blancs nettement mieux · += Blancs un peu mieux · = égalité · =+ Noirs un peu mieux · ∓ Noirs nettement mieux</p>
+      <div id="compare"></div>
+      <div class="row" style="margin-top:8px"><button id="engBtn">Évaluer avec le moteur</button><span class="small" id="engState"></span></div>
+      <label class="small" style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="jfirst"> Juger d’abord : masquer l’Indice et le moteur tant que je n’ai pas jugé la position</label>
+      <p class="small" id="bilan" style="margin:8px 0 0"></p>
+    </div>
     <div class="card">
       <h2>Ce coup</h2>
       <div class="eco" id="eco"></div>
@@ -659,9 +677,16 @@ const EXAMPLE_PGN = `[Event "L'Espagnole — exemple de répertoire"]
 (9... Bb7 {Zaïtsev : le trio fou b7 + cavalier f6 + tour e8 contre e4.} 10. d4 Re8 11. Nbd2
  (11. Ng5 Rf8 12. Nf3 Re8 {La tour a quitté f8 : les Blancs peuvent répéter les coups.})
  11... Bf8 12. a4)
-10. Bc2 {Le fou espagnol recule avant d'être échangé.} c5 11. d4 Qc7 12. Nbd2 {Le cavalier partira vers f1, puis g3 ou e3, en direction de f5.} *`;
+10. Bc2 {Le fou espagnol recule avant d'être échangé.} c5 11. d4 Qc7 12. Nbd2 {Le cavalier partira vers f1, puis g3 ou e3, en direction de f5.}
+12... Nc6 {Partie modèle : Fischer–Filip, tournoi des Candidats, Curaçao 1962, 1-0. Les Noirs sont d'abord les plus mobiles dans le camp adverse ; choisissez « Mobilité » sous la courbe pour suivre le basculement.}
+13. dxc5 dxc5 {Le centre est fixé par e4 et e5 : la lutte passe sur les ailes.} 14. Nf1 {Début de la longue route du cavalier : f1, puis e3, en direction de f5.} Bd6 15. Nh4 {Le second cavalier vise lui aussi f5.} Ne7 16. Qf3 Rd8 17. Ne3 Qb7 18. Ng4 Nxg4 19. hxg4 Ng6
+20. Nf5 {Le cavalier est en f5, en plein camp noir. Les Noirs ne le prennent pas : après ...Fxf5 exf5, le fou c2 revivrait sur la diagonale b1-h7. La mobilité blanche dans le camp adverse passe devant celle des Noirs.} Be6 21. g5 Bc7 22. Be3 c4 {Les Noirs ferment l'aile Dame.} 23. Red1 Rxd1+ 24. Rxd1 Rd8 25. g3 Rxd1+ 26. Qxd1 Qc6
+27. a4 {Deuxième aile : les Blancs ouvrent la colonne a.} Kf8 28. Qa1 Bc8 29. Qa3+ Kg8 30. axb5 axb5 {Après l'ouverture de la colonne a, la mobilité blanche dans le camp noir est nettement supérieure (13 coups d'écart) : les pièces noires n'ont presque plus de cases chez les Blancs.}
+31. Qa7 Bb7 32. Kh2 Qa6 33. Qc5 Qc6 34. Qb4 Bc8 35. Bc5 Bd8 36. Be3 Bc7 37. Kg1 Be6 38. Qa3 Bc8 39. Kh2 Be6 40. Qa1 Bc8 41. Qb1 Be6 42. Kg1 Bc8 {La lente reconstruction : les Blancs manœuvrent sans rien risquer, les Noirs ne peuvent qu'attendre.}
+43. b3 Be6 44. bxc4 Bxc4 45. Bd3 Bxd3 46. Qxd3 Kf8 47. Qb1 Qc4 48. Qd1 Qc6 49. Qb3 Kg8 50. Qb4 Qd7 51. Kh2 Qe8 52. Qc5 Qd7 53. Kg2 Bb8 54. Qb6 Bc7 55. Qc5 Bb8 56. Qb6 Bc7 57. Qb7 Nf8 58. Bb6 Bxb6 59. Qxb6 Ne6 60. Qb8+ Qd8 61. Qxb5 {La Dame blanche pénètre et ramasse les pions.} Nxg5 62. Qxe5 Ne6 63. Nd4 Nf8 64. c4 Ng6 65. Qd5 Qc8 66. Nf5 {Le cavalier revient en f5. Les Noirs abandonnent (1-0).} *`;
 
 const frS=x=>frSan(x).replace(/O-O-O/,'0-0-0').replace(/O-O/,'0-0');
+const EXV='2026-12-01';
 const NAGS={'$1':'!','$2':'?','$3':'!!','$4':'??','$5':'!?','$6':'?!'};
 const NAGOUT={'!':'$1','?':'$2','!!':'$3','??':'$4','!?':'$5','?!':'$6'};
 const posKey=f=>f.split(' ').slice(0,4).join(' ');
@@ -674,7 +699,7 @@ let state={fens:[],ply:0};   // utilisé par les mesures reprises de la Salle de
 function blankRep(name){ const root=mkNode(null,null,new Chess().fen());
   return {name:name||'Mon répertoire', side:'both', masters:{wl:false,wd:false,bl:false,bd:false},
           masterNames:{wl:'fou de cases blanches des Blancs',wd:'fou de cases noires des Blancs',bl:'fou de cases blanches des Noirs',bd:'fou de cases noires des Noirs'},
-          keysW:'', keysB:'', root, pos:{}}; }
+          keysW:'', keysB:'', root, pos:{}, evals:{}, engine:{}, judgeFirst:true}; }
 
 function addChild(node,san){
   const c=new Chess(node.fen); const m=c.move(san,{sloppy:true}); if(!m) return null;
@@ -686,14 +711,17 @@ function addChild(node,san){
 function importPGN(text){
   const tag=k=>{ const m=text.match(new RegExp('\\['+k+'\\s+"([^"]*)"\\]')); return m?m[1]:''; };
   const fen=tag('FEN');
-  const body=text.replace(/\[[^\]]*\]/g,' ');
+  const body=text.replace(/\[[A-Za-z]\w*\s+"[^"]*"\]/g,' ');
   const toks=body.match(/\{[^}]*\}|\(|\)|\$\d+|\d+\.(\.\.)?|\.\.\.|…|1-0|0-1|1\/2-1\/2|\*|[^\s(){}]+/g)||[];
   const english=/\[(Event|White|Black|Site)\s+"/.test(text) || toks.some(t=>/^[NQB][a-h1-8x]/.test(t)||/=[NQB]/.test(t));
   const r=blankRep(tag('Event')||'Répertoire importé');
   if(fen){ const c=new Chess(); if(!c.load(fen)) throw new Error('Position de départ (FEN) illisible.'); r.root.fen=c.fen(); }
   let node=r.root, last=null; const stack=[]; let n=0;
   for(const t of toks){
-    if(t[0]==='{'){ const c=t.slice(1,-1).trim(); if(!c) continue;
+    if(t[0]==='{'){ let c=t.slice(1,-1);
+      { const k=posKey(node.fen); const j=c.match(/\[%jugement\s+([^\]\s]+)\]/); if(j&&JUDGE.some(x=>x.s===j[1])) r.evals[k]=j[1];
+        const e=c.match(/\[%eval\s+(#?-?[\d.]+)(?:,(\d+))?\]/); if(e){ r.engine[k]=e[1][0]==='#'?{mate:+e[1].slice(1),d:+(e[2]||0)}:{cp:Math.round(parseFloat(e[1])*100),d:+(e[2]||0)}; } }
+      c=c.replace(/\[%[^\]]*\]/g,'').trim(); if(!c) continue;
       if(c.toLowerCase()==='redoutée' && last){ last.nag='R'; continue; }
       const k=posKey(node.fen); r.pos[k]=r.pos[k]? (r.pos[k].includes(c)?r.pos[k]:r.pos[k]+'\n'+c) : c; continue; }
     if(t==='('){ if(!last) continue; stack.push([node,last]); node=last.parent; last=null; continue; }
@@ -714,7 +742,10 @@ function importPGN(text){
 /* ---------- PGN : écriture ---------- */
 function exportPGN(){
   const out=[], said=new Set();
-  const com=n=>{ const k=posKey(n.fen); if(rep.pos[k] && !said.has(k)){ said.add(k); return ' {'+rep.pos[k].replace(/[{}]/g,'').replace(/\n/g,' ')+'}'; } return ''; };
+  const com=n=>{ const k=posKey(n.fen); if(said.has(k)) return ''; let t=rep.pos[k]?rep.pos[k].replace(/[{}]/g,'').replace(/\n/g,' '):'';
+    if(rep.evals[k]) t+=(t?' ':'')+'[%jugement '+rep.evals[k]+']';
+    const e=rep.engine[k]; if(e) t+=(t?' ':'')+'[%eval '+(e.mate!=null?'#'+e.mate:(e.cp/100).toFixed(2))+','+e.d+']';
+    if(!t) return ''; said.add(k); return ' {'+t+'}'; };
   const mt=(n,force)=>{ const w=n.ply%2===1, num=Math.ceil(n.ply/2);
     return (w?num+'. ':(force?num+'... ':''))+n.san+(n.nag==='R'?' {redoutée}':(NAGOUT[n.nag]?' '+NAGOUT[n.nag]:''))+com(n); };
   const walk=(node,force)=>{ if(!node.kids.length) return; const [m,...alts]=node.kids;
@@ -734,11 +765,11 @@ function exportPGN(){
 /* ---------- sauvegarde dans le navigateur ---------- */
 const STORE='atelier_repertoire_v1';
 function ser(n){ return {s:n.san,n:n.nag||undefined,o:n.open?undefined:0,k:n.kids.map(ser)}; }
-function save(){ try{ localStorage.setItem(STORE, JSON.stringify({name:rep.name,side:rep.side,masters:rep.masters,masterNames:rep.masterNames,keysW:rep.keysW,keysB:rep.keysB,fen:rep.root.fen,pos:rep.pos,tree:ser(rep.root),cur:lineSans(cur)})); }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE, JSON.stringify({name:rep.name,side:rep.side,masters:rep.masters,masterNames:rep.masterNames,keysW:rep.keysW,keysB:rep.keysB,fen:rep.root.fen,pos:rep.pos,evals:rep.evals,engine:rep.engine,judgeFirst:rep.judgeFirst,isEx:rep.isEx||false,exv:rep.exv||'',tree:ser(rep.root),cur:lineSans(cur)})); }catch(e){} }
 function restore(){
   let d=null; try{ d=JSON.parse(localStorage.getItem(STORE)||'null'); }catch(e){}
   if(!d||!d.tree) return false;
-  const r=blankRep(d.name); Object.assign(r,{side:d.side||'both',masters:d.masters||r.masters,masterNames:d.masterNames||r.masterNames,keysW:d.keysW||'',keysB:d.keysB||'',pos:d.pos||{}});
+  const r=blankRep(d.name); Object.assign(r,{side:d.side||'both',masters:d.masters||r.masters,masterNames:d.masterNames||r.masterNames,keysW:d.keysW||'',keysB:d.keysB||'',pos:d.pos||{},evals:d.evals||{},engine:d.engine||{},judgeFirst:d.judgeFirst!==false,isEx:!!d.isEx||/exemple de répertoire/.test(d.name||''),exv:d.exv||''});
   r.root.fen=d.fen||r.root.fen;
   const build=(node,t)=>{ for(const c of t.k||[]){ const k=addChild(node,c.s); if(!k) continue; k.nag=c.n||''; k.open=c.o!==0; build(k,c); } };
   build(r.root,d.tree); rep=r; cur=r.root;
@@ -854,7 +885,7 @@ function treeHTML(){
     const nb=w?`<span class="num">${Math.ceil(n.ply/2)}.</span>`:(num?`<span class="num">${Math.ceil(n.ply/2)}…</span>`:'');
     const nag=n.nag==='R'?' <span class="nag-bad">(redoutée)</span>':(n.nag?`<span class="${/\?/.test(n.nag)&&!/!\?/.test(n.nag)?'nag-bad':'nag-good'}">${n.nag}</span>`:'');
     const tp=idx.get(k).length>1?'<span class="tp" title="Transposition">↔</span>':'';
-    const cm=rep.pos[k]?'<span class="com" title="Commentaire"> ✎</span>':'';
+    const cm=(rep.pos[k]?'<span class="com" title="Commentaire"> ✎</span>':'')+(rep.evals[k]?`<span class="tp" title="Votre jugement" style="vertical-align:baseline;font-size:.8em"> [${rep.evals[k]}]</span>`:'');
     return `${nb}<span class="mv${n===cur?' cur':''}" data-id="${n.id}">${frS(n.san)}${nag}</span>${tp}${cm} `; };
   const chain=(n,num)=>{ let h=''; let node=n, first=true;
     while(true){ h+=mv(node,first||num&&false); first=false;
@@ -890,14 +921,15 @@ function renderPanel(){
   const v=imt(state.ply), tw=territory(B,'w'), tb=territory(B,'b'), bal=balance(B), aw=activity(B,'w'), ab=activity(B,'b'), ps=pawnStructure(B);
   const names=a=>a.map(x=>(NOMS[x.t]||'')+' '+sqN(x.f,x.r)).join(', ')||'aucune';
   document.getElementById('stats').innerHTML=
-    `<div class="stat"><span>Indice Métapièce</span><b>${v>0?'+':''}${v}</b></div>`+
+    (hidden()?`<div class="stat"><span>Indice Métapièce</span><span class="small">masqué : jugez d’abord la position</span></div>`:`<div class="stat"><span>Indice Métapièce</span><b>${v>0?'+':''}${v}</b></div>`)+
     `<div class="stat"><span><span class="chip" style="background:${css('--gold')}"></span>Territoire blanc</span><span>${tw.count+tw.wing} cases</span></div>`+
     `<div class="stat"><span><span class="chip" style="background:${css('--blue')}"></span>Territoire noir</span><span>${tb.count+tb.wing} cases</span></div>`+
     `<div class="stat"><span>Balance des cases</span><span>${bal.w} – ${bal.b}</span></div>`+
     `<div class="stat"><span>Pièces actives (Blancs)</span><span style="text-align:right">${aw.act.length} : ${names(aw.act)}</span></div>`+
     `<div class="stat"><span>Pièces actives (Noirs)</span><span style="text-align:right">${ab.act.length} : ${names(ab.act)}</span></div>`+
+    (()=>{ const em=enemyMob(cur.fen); return hidden()?`<div class="stat"><span>Mobilité dans le camp adverse</span><span class="small">masquée : jugez d’abord la position</span></div>`:`<div class="stat"><span>Mobilité dans le camp adverse</span><span style="text-align:right">Blancs ${em.w.n} coup${em.w.n>1?'s':''} (${em.w.p} pièce${em.w.p>1?'s':''}) · Noirs ${em.b.n} coup${em.b.n>1?'s':''} (${em.b.p} pièce${em.b.p>1?'s':''})</span></div>`; })()+
     (ps?`<div class="stat"><span>Structure de pions</span><span style="text-align:right">${ps.st.n}${ps.inv?' (couleurs inversées)':''}</span></div>`:'');
-  document.getElementById('verdict').textContent=imtLabel(v);
+  document.getElementById('verdict').textContent=hidden()?'':imtLabel(v); renderJudge(v);
   const kh=[]; for(const c of ['w','b']) for(const sq of keyList(c)){ const h=held(B,sq,c), o=c==='w'?'b':'w', h2=held(B,sq,o);
     const who=h.hold?NOMC[c]:(h2.hold?NOMC[o]:'personne'); kh.push(`<b>${sq}</b> (case clé des ${NOMC[c]}) : tenue par ${who} — ${h.a} contre ${h.d}${h.own?', occupée par les '+NOMC[c]:''}${h.opp?', occupée par les '+NOMC[o]:''}`); }
   document.getElementById('keys').innerHTML=kh.length?kh.join('<br>'):'Aucune case clé indiquée dans la fiche du répertoire.';
@@ -915,7 +947,7 @@ function renderFiche(){
   document.getElementById('masters').innerHTML=['wl','wd','bl','bd'].map(c=>`<label style="display:flex;gap:6px;align-items:center;margin:3px 0"><input type="checkbox" data-m="${c}" ${rep.masters[c]?'checked':''}> <input type="text" data-mn="${c}" value="${rep.masterNames[c].replace(/"/g,'&quot;')}" style="flex:1"></label>`).join('');
   [...document.getElementById('repside').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rs===rep.side)));
 }
-function renderAll(){ drawBoard(); renderPanel(); renderTree(); drawLineCurve(); }
+function renderAll(){ drawBoard(); renderPanel(); renderTree(); drawLineCurve(); renderTour(); }
 function select(n){ if(!n) return; cur=n; selSq=null; let p=n.parent; while(p){ p.open=true; p=p.parent; } document.getElementById('err').textContent=''; renderAll(); save(); }
 function play(t){ const err=document.getElementById('err'); err.textContent='';
   let mv=t.trim().replace(/^0-0-0/,'O-O-O').replace(/^0-0/,'O-O'); if(!mv) return;
@@ -930,14 +962,15 @@ function fullLine(n){ const p=pathTo(n); let x=n; while(x.kids[0]){ x=x.kids[0];
 function lineValues(nodes){ const key=cMeas+'|'+nodes.map(n=>n.san).join(' ');
   if(curveMemo.has(key)) return curveMemo.get(key);
   const keep={fens:state.fens,ply:state.ply}; state.fens=nodes.map(n=>n.fen);
-  const v=nodes.map((n,i)=>{ if(cMeas==='imt') return imt(i); const B=boardArray(n.fen), a=territory(B,'w'), b=territory(B,'b'); return (a.count+a.wing)-(b.count+b.wing); });
+  const v=nodes.map((n,i)=>{ if(cMeas==='imt') return imt(i); if(cMeas==='mob'){ const e=enemyMob(n.fen); return e.w.n-e.b.n; } const B=boardArray(n.fen), a=territory(B,'w'), b=territory(B,'b'); return (a.count+a.wing)-(b.count+b.wing); });
   state.fens=keep.fens; state.ply=keep.ply; curveMemo.set(key,v); return v; }
 let curveLine=[];
 function drawLineCurve(){
   const svg=document.getElementById('curve'); curveLine=fullLine(cur);
+  if(hidden()){ svg.innerHTML=`<text x="260" y="66" text-anchor="middle" font-size="13" fill="${css('--muted')}" font-family="Inter,sans-serif">Courbe masquée : jugez d’abord la position</text>`; document.getElementById('curveleg').textContent=''; return; }
   const v=lineValues(curveLine), pv=pinned?lineValues(pinned):null;
   const n=Math.max(v.length,pv?pv.length:0); if(n<2){ svg.innerHTML=''; document.getElementById('curveleg').textContent=''; return; }
-  const m=Math.max(cMeas==='imt'?4:6,...v.map(Math.abs),...(pv||[]).map(Math.abs)), x0=34,x1=510,y0=8,y1=110, mid=(y0+y1)/2;
+  const m=Math.max(cMeas==='imt'?4:cMeas==='mob'?8:6,...v.map(Math.abs),...(pv||[]).map(Math.abs)), x0=34,x1=510,y0=8,y1=110, mid=(y0+y1)/2;
   const X=i=>x0+(x1-x0)*i/(n-1), Y=d=>mid-(y1-y0)/2*d/m, mu=css('--muted');
   const pts=a=>a.map((d,i)=>`${X(i).toFixed(1)},${Y(d).toFixed(1)}`).join(' ');
   let o=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${mid-y0}" fill="${css('--gold')}" opacity=".10"/><rect x="${x0}" y="${mid}" width="${x1-x0}" height="${y1-mid}" fill="${css('--blue')}" opacity=".10"/>`;
@@ -952,13 +985,108 @@ function drawLineCurve(){
   o+=`<text x="${Math.min(Math.max(X(c),x0+20),x1-20)}" y="126" text-anchor="middle" font-size="11" fill="${mu}" font-family="Inter,sans-serif">${fmt(v[c])}</text>`;
   svg.innerHTML=o;
   const last=a=>{ const t=a[a.length-1]; return t&&t.san?lineText(t).split(' ').slice(-4).join(' '):'départ'; };
-  document.getElementById('curvecap').textContent=(cMeas==='imt'?'Indice Métapièce':'Territoire (Blancs − Noirs)')+' le long de la ligne — au-dessus : Blancs ; au-dessous : Noirs — cliquez pour aller au coup';
+  document.getElementById('curvecap').textContent=(cMeas==='imt'?'Indice Métapièce':cMeas==='mob'?'Mobilité dans le camp adverse (Blancs − Noirs)':'Territoire (Blancs − Noirs)')+' le long de la ligne — au-dessus : Blancs ; au-dessous : Noirs — cliquez pour aller au coup';
   document.getElementById('curveleg').innerHTML=`<b style="color:${css('--fg')}">━</b> ligne affichée (…${last(curveLine)})`+(pv?` · <b style="color:${css('--accent')}">┅</b> ligne épinglée (…${last(pinned)}) : ${fmt(pv[pv.length-1])} en fin de ligne contre ${fmt(v[v.length-1])}`:'');
 }
 document.getElementById('curve').addEventListener('click',e=>{ if(curveLine.length<2) return; const r=e.currentTarget.getBoundingClientRect(), x=(e.clientX-r.left)*520/r.width;
   const n=Math.max(curveLine.length,pinned?pinned.length:0), i=Math.round((x-34)/(476)*(n-1)); const t=curveLine[Math.max(0,Math.min(curveLine.length-1,i))]; if(t) select(t); });
 document.getElementById('cmeas').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; cMeas=b.dataset.cm; [...e.currentTarget.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b))); drawLineCurve(); };
 document.getElementById('pinBtn').onclick=e=>{ if(pinned){ pinned=null; e.currentTarget.textContent='Épingler cette ligne pour comparer'; } else { pinned=fullLine(cur); e.currentTarget.textContent='Retirer la ligne épinglée'; } drawLineCurve(); };
+
+
+/* ---------- mobilité dans le camp adverse ---------- */
+function enemyMob(fen){ const o={};
+  for(const c of ['w','b']){ const p=fen.split(' '); p[1]=c; p[3]='-'; const ch=new Chess(); if(!ch.load(p.join(' '))){ o[c]={n:0,p:0}; continue; }
+    const mv=ch.moves({verbose:true}).filter(m=>c==='w'?+m.to[1]>=5:+m.to[1]<=4); o[c]={n:mv.length,p:new Set(mv.map(m=>m.from)).size}; }
+  return o; }
+
+/* ---------- votre jugement, confronté à l'Indice et au moteur ---------- */
+const JUDGE=[{s:'±',v:2,t:'Blancs nettement mieux'},{s:'+=',v:1,t:'Blancs un peu mieux'},{s:'=',v:0,t:'égalité'},{s:'=+',v:-1,t:'Noirs un peu mieux'},{s:'∓',v:-2,t:'Noirs nettement mieux'}];
+const jOf=v=>JUDGE.find(x=>x.v===v);
+const imClass=v=>{ const a=Math.abs(v); return a<1.7?0:(a<3.4?Math.sign(v):2*Math.sign(v)); };
+const engClass=e=>{ if(e.mate!=null) return e.mate>0?2:-2; const a=Math.abs(e.cp); return a<35?0:(a<100?Math.sign(e.cp):2*Math.sign(e.cp)); };
+const engText=e=>e.mate!=null?`mat en ${Math.abs(e.mate)} pour les ${e.mate>0?'Blancs':'Noirs'}`:((e.cp>0?'+':e.cp<0?'−':'')+(Math.abs(e.cp)/100).toFixed(2).replace('.',','));
+function hidden(){ return (rep.judgeFirst || tour.on) && !rep.evals[posKey(cur.fen)]; }
+const SF_URL='https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js';
+let sfw=null, sfJob=null;
+function sfWorker(){ if(sfw) return sfw;
+  sfw=new Worker(URL.createObjectURL(new Blob([`importScripts('${SF_URL}');`],{type:'application/javascript'})));
+  sfw.onmessage=e=>{ const l=String(e.data||''); if(!sfJob) return;
+    const m=l.match(/^info .*\bdepth (\d+) .*\bscore (cp|mate) (-?\d+)/);
+    if(m){ const sgn=sfJob.turn==='w'?1:-1, val=+m[3]*sgn; sfJob.best=m[2]==='cp'?{cp:val,d:+m[1]}:{mate:val,d:+m[1]}; sfJob.tick(+m[1]); }
+    if(l.startsWith('bestmove')){ const j=sfJob; sfJob=null; j.done(j.best); } };
+  sfw.onerror=()=>{ if(sfJob){ const j=sfJob; sfJob=null; j.fail(); } sfw=null; };
+  sfw.postMessage('uci'); return sfw; }
+function analyse(fen,depth,tick){ return new Promise((done,fail)=>{ let w; try{ w=sfWorker(); }catch(x){ fail(x); return; }
+  sfJob={turn:fen.split(' ')[1],best:null,done,fail,tick}; w.postMessage('ucinewgame'); w.postMessage('position fen '+fen); w.postMessage('go depth '+depth); }); }
+const cmpMark=(a,b)=>{ const d=Math.abs(a-b); return d===0?'<b style="color:#2e7d32">✓ d’accord</b>':(d===1?'<b style="color:var(--gold)">≈ proche</b>':'<b style="color:var(--ring)">✗ écart net</b>'); };
+function renderJudge(v){
+  const k=posKey(cur.fen), me=rep.evals[k];
+  [...document.getElementById('judge').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.j===me)));
+  document.getElementById('jfirst').checked=rep.judgeFirst;
+  const eb=document.getElementById('engBtn'); eb.disabled=hidden()||!!sfJob;
+  let h='';
+  if(!me) h=`<div class="flag note">${rep.judgeFirst?'Regardez l’échiquier, puis donnez votre jugement : l’Indice Métapièce et le moteur s’afficheront ensuite.':'Donnez votre jugement pour le confronter à l’Indice Métapièce et au moteur.'}</div>`;
+  else { const mj=jOf(JUDGE.find(x=>x.s===me).v), ic=imClass(v), e=rep.engine[k];
+    h+=`<div class="stat"><span>Vous</span><span>${mj.s} — ${mj.t}</span></div>`;
+    h+=`<div class="stat"><span>Indice Métapièce</span><span style="text-align:right">${v>0?'+':''}${String(v).replace('.',',')} → ${jOf(ic).s} ${jOf(ic).t} · ${cmpMark(mj.v,ic)}</span></div>`;
+    if(e){ const ec=engClass(e); h+=`<div class="stat"><span>Moteur</span><span style="text-align:right">${engText(e)} (prof. ${e.d}) → ${jOf(ec).s} ${jOf(ec).t} · ${cmpMark(mj.v,ec)}</span></div>`;
+      if(Math.abs(ic-ec)>=2) h+=`<div class="flag note">L’Indice et le moteur divergent : position instructive. Le moteur voit peut-être une tactique ou du matériel que le compte des pièces ignore ; l’Indice voit peut-être une coopération que le calcul n’a pas encore traduite.</div>`;
+      else if(Math.abs(mj.v-ec)>=2) h+=`<div class="flag note">Votre jugement s’écarte du moteur : cherchez ce qu’il voit (une pièce en prise, une menace, un pion faible).</div>`; }
+    else h+=`<div class="stat"><span>Moteur</span><span class="small">cliquez sur « Évaluer avec le moteur »</span></div>`;
+    if(Math.abs(mj.v-ic)>=2 && !(e&&Math.abs(mj.v-engClass(e))>=2)) h+=`<div class="flag note">Votre jugement s’écarte de l’Indice : regardez les territoires, les pièces actives et le Roi traqué.</div>`; }
+  document.getElementById('compare').innerHTML=h;
+  // bilan
+  const ks=Object.keys(rep.evals); const I=[0,0,0], E=[0,0,0]; let n1=0,n2=0; const keep={fens:state.fens,ply:state.ply};
+  for(const key of ks){ const node=allNodes().find(x=>posKey(x.fen)===key); if(!node) continue; const mv=JUDGE.find(x=>x.s===rep.evals[key]).v; n1++;
+    state.fens=pathTo(node).map(x=>x.fen); I[Math.min(2,Math.abs(imClass(imt(state.fens.length-1))-mv))]++;
+    const e=rep.engine[key]; if(e){ n2++; E[Math.min(2,Math.abs(engClass(e)-mv))]++; } }
+  state.fens=keep.fens; state.ply=keep.ply;
+  const fmt3=(t,n)=>`<b>${t[0]}</b> d’accord, <b>${t[1]}</b> proche${t[1]>1?'s':''}, <b>${t[2]}</b> en écart net (sur ${n})`;
+  document.getElementById('bilan').innerHTML=n1?`Vous avez jugé <b>${n1}</b> position${n1>1?'s':''}.<br>Face à l’Indice : ${fmt3(I,n1)}.${n2?`<br>Face au moteur : ${fmt3(E,n2)}.`:''}<br><span class="small">« Proche » = un cran d’écart sur l’échelle ± += = =+ ∓ (par exemple « = » contre « += ») : c’est déjà un bon jugement. Repères de l’Indice : moins de 1,7 = égalité ; de 1,7 à 3,4 = un peu mieux ; au-delà = nettement mieux.</span>`:'Aucune position jugée pour l’instant.';
+}
+document.getElementById('judge').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const k=posKey(cur.fen);
+  if(rep.evals[k]===b.dataset.j) delete rep.evals[k]; else rep.evals[k]=b.dataset.j; save(); renderPanel(); renderTree(); drawLineCurve(); renderTour(); };
+document.getElementById('jfirst').onchange=e=>{ rep.judgeFirst=e.target.checked; save(); renderPanel(); drawLineCurve(); };
+document.getElementById('engBtn').onclick=async e=>{ const btn=e.currentTarget, node=cur, k=posKey(node.fen); btn.disabled=true;
+  const st=document.getElementById('engState'); st.textContent='Chargement du moteur…';
+  try{ const r=await analyse(node.fen,16,d=>{ st.textContent='Calcul en cours… profondeur '+d+' sur 16'; });
+    if(r){ rep.engine[k]=r; save(); st.textContent=''; } else st.textContent='Pas d’évaluation (position terminée ?).';
+  }catch(x){ st.textContent='Le moteur n’a pas pu se charger (connexion internet nécessaire).'; }
+  btn.disabled=false; if(cur===node) renderPanel(); renderTree(); };
+
+
+/* ---------- parcours guidé (partie modèle Fischer–Filip) ---------- */
+const TOUR=[
+ {ply:20, q:'Qui est le plus mobile dans le camp adverse, et pourquoi ?', plan:'Blancs : tenir le centre par d4, puis lancer le cavalier b1 sur la route d2-f1 vers f5 (11.d4, 12.Cbd2, 14.Cf1). Noirs : presser d4 et l’aile Dame (11…Dc7, 12…Cc6). Après 13.dxc5 dxc5, le centre est fixé et la lutte passe sur les ailes.',
+  a:'Les Noirs. Le cavalier a5 et les pions b5 et c5 pressent l’aile Dame, alors que les Blancs n’ont pas encore déployé le cavalier b1 ni le fou c1. C’est le début normal de l’Espagnole : les Noirs prennent l’espace tout de suite, les Blancs construisent lentement.'},
+ {ply:39, q:'Pourquoi les Noirs ne prennent-ils pas ce cavalier par …Fxf5 ?', plan:'Blancs : garder le cavalier f5, gagner de l’espace à l’aile Roi (21.g5), puis ouvrir une deuxième aile (27.a4). Noirs : la position est solide et loin de s’effondrer. Ils neutralisent par …Fe6, ferment l’aile Dame par …c4 et échangent les tours sur la colonne d (23…Txd1+, 25…Txd1+) pour alléger la pression. À ce moment, le moteur juge encore la position proche de l’égalité : l’avantage blanc est une promesse, pas encore un fait.',
+  a:'Après …Fxf5 exf5, le pion e4 quitterait la diagonale b1-h7 : le fou c2 revivrait vers h7 et la case e4 s’ouvrirait aux pièces blanches. Le cavalier f5 construit une Métapièce avec le fou c2 et défait le plan noir, qui était d’enterrer ce fou.'},
+ {ply:60, q:'Que gagnent les Blancs à ouvrir une deuxième aile ?', plan:'Blancs : installer la Dame dans le camp noir par la colonne a (31.Da7) et garder la double pression, aile Roi et aile Dame. Noirs : défendre b5, e5 et la 8e rangée, sans jamais pouvoir contre-attaquer.',
+  a:'La colonne a s’ouvre à la Dame blanche (31.Da7). Les Noirs doivent maintenant défendre à la fois l’aile Roi (cavalier f5, pion g5) et l’aile Dame. Leurs pièces, déjà passives, n’ont plus de cases dans le camp blanc.'},
+ {ply:84, q:'Quel plan ont les Noirs ?', plan:'Blancs : préparer b3 pour ouvrir l’aile Dame (43.b3), échanger le fou de cases blanches noir (45.Fd3), puis chercher avec la Dame les cases b6, b7 et b8. Noirs : attendre et ne rien affaiblir.',
+  a:'Aucun : le fou va de c8 à e6 et revient, le Roi attend. Les Blancs manœuvrent sans rien risquer (le Roi va de g1 à h2 et revient) avant de jouer b3 au bon moment. Un avantage positionnel se reconnaît aussi à cela : un camp a des coups utiles, l’autre non. Le Roi noir, lui, reste inconfortable : la 8e rangée est sous menace permanente (29.Da3+ déjà, plus tard 60.Db8+), ce qui fixe encore davantage les pièces noires en défense.'},
+ {ply:121, q:'Comment l’avantage, invisible pendant quarante coups, devient-il du matériel ?', plan:'Blancs : la technique de réalisation. Ramasser les pions faibles, puis ramener le cavalier en f5 (66.Cf5) pour viser le Roi. Noirs : il n’y a plus de défense satisfaisante.',
+  a:'Les pions noirs b5 et e5, fixés et mal défendus, tombent l’un après l’autre (61.Dxb5, puis 62.Dxe5). La mobilité blanche dans le camp adverse se transforme en gain de matériel : le matériel et le moteur confirment enfin ce que la mobilité annonçait depuis longtemps. Remarquez l’inversion : ici, l’Indice tombe à l’égalité (0) alors que le moteur voit les Blancs nettement mieux (environ +1,4), car l’Indice ne compte ni le matériel ni les pions faibles. Au 20e coup, c’était l’inverse : l’Indice (+1,8) voyait déjà la construction blanche quand le moteur voyait l’égalité (+0,1). Aucune mesure ne voit tout : l’une annonce, l’autre confirme.'}];
+let tour={on:false,i:0};
+function tourNode(i){ let n=rep.root; for(let k=0;k<TOUR[i].ply&&n.kids[0];k++) n=n.kids[0]; return n.ply===TOUR[i].ply?n:null; }
+function renderTour(){
+  const box=document.getElementById('tourBox'), card=document.getElementById('tourCard');
+  const ok=rep.isEx && tourNode(TOUR.length-1); card.hidden=!ok; if(!ok){ tour.on=false; return; }
+  if(!tour.on){ box.innerHTML=`<p class="small" style="margin:0 0 8px">Cinq moments clés de la partie Fischer–Filip (Curaçao 1962). À chaque étape, jugez la position avant de lire l’explication.</p><button id="tourGo">Commencer le parcours guidé</button>`; return; }
+  const st=TOUR[tour.i], n=tourNode(tour.i), here=cur===n, judged=!!rep.evals[posKey(n.fen)];
+  let h=`<p class="small" style="margin:0 0 4px">Étape ${tour.i+1} sur ${TOUR.length} — après <b>${Math.ceil(n.ply/2)}${n.ply%2?'.':'…'}${frS(n.san)}</b></p><p style="margin:0 0 8px"><b>${st.q}</b></p>`;
+  if(!here) h+=`<div class="flag note">Vous avez quitté l’étape. <button id="tourBack">Revenir à l’étape</button></div>`;
+  else if(!judged) h+=`<div class="flag note">Donnez d’abord votre jugement dans « Votre jugement » (±, +=, =, =+, ∓), et demandez-vous quel plan suivrait chaque camp : l’explication et le plan s’afficheront ensuite.</div>`;
+  else { const em=enemyMob(n.fen); h+=`<div class="flag build">${st.a}</div><div class="flag note"><b>Le plan</b> — ${st.plan}</div><p class="small" style="margin:4px 0">Mobilité dans le camp adverse ici : Blancs ${em.w.n} coups, Noirs ${em.b.n} coups.</p>`; }
+  h+=`<div class="row" style="margin-top:8px"><button id="tourPrev" ${tour.i===0?'disabled':''}>◀ Étape précédente</button><button id="tourNext">${tour.i===TOUR.length-1?'Terminer le parcours':'Étape suivante ▶'}</button><button id="tourStop">Quitter</button></div>`;
+  box.innerHTML=h; }
+document.getElementById('tourBox').addEventListener('click',e=>{ const id=e.target.id;
+  if(id==='tourGo'){ tour={on:true,i:0}; select(tourNode(0)); }
+  else if(id==='tourBack') select(tourNode(tour.i));
+  else if(id==='tourPrev'){ tour.i--; select(tourNode(tour.i)); }
+  else if(id==='tourNext'){ if(tour.i<TOUR.length-1){ tour.i++; select(tourNode(tour.i)); } else { tour.on=false; renderAll(); document.getElementById('err').textContent=''; document.getElementById('tourBox').insertAdjacentHTML('afterbegin','<div class="flag build">Parcours terminé. Votre bilan de jugements est en bas du cadre « Votre jugement ».</div>'); } }
+  else if(id==='tourStop'){ tour.on=false; renderAll(); } });
 
 /* ---------- commandes ---------- */
 document.getElementById('playBtn').onclick=()=>{ const i=document.getElementById('moveIn'); play(i.value); i.value=''; };
@@ -993,7 +1121,7 @@ document.getElementById('masters').addEventListener('change',e=>{ const c=e.targ
 function setRep(r,msg){ pinned=null; curveMemo.clear(); rep=r; cur=r.root; renderFiche(); renderAll(); save(); document.getElementById('err2').textContent=msg||''; }
 function exampleRep(){ const r=importPGN(EXAMPLE_PGN); r.name='L’Espagnole — exemple de répertoire'; r.side='both';
   r.masters.wl=true; r.masterNames.wl='fou espagnol'; r.masters.bl=true; r.masterNames.bl='fou de cases blanches des Noirs (b7)';
-  r.keysW='f5 d5'; r.keysB='e4 d4'; return r; }
+  r.keysW='f5 d5'; r.keysB='e4 d4'; r.isEx=true; r.exv=EXV; return r; }
 document.getElementById('exportBtn').onclick=()=>{ const t=exportPGN(); document.getElementById('pgnBox').value=t;
   try{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([t],{type:'application/x-chess-pgn'})); a.download=(rep.name||'repertoire').replace(/[^\wÀ-ÿ -]+/g,'').trim().replace(/\s+/g,'_')+'.pgn'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){}
   document.getElementById('err2').textContent='PGN exporté (et copié dans la zone de texte ci-dessus).'; };
@@ -1008,11 +1136,19 @@ document.getElementById('newRep').onclick=e=>{ const b=e.currentTarget;
   b.dataset.armed=''; b.textContent='Nouveau répertoire vide'; setRep(blankRep(),'Nouveau répertoire. Pensez à exporter l’ancien si vous voulez le garder.'); };
 document.getElementById('example').onclick=e=>{ const b=e.currentTarget;
   if(b.dataset.armed!=='1'){ b.dataset.armed='1'; b.textContent='Confirmer : remplacer le répertoire ?'; setTimeout(()=>{ b.dataset.armed=''; b.textContent='Recharger l’exemple (Espagnole)'; },4000); return; }
-  b.dataset.armed=''; b.textContent='Recharger l’exemple (Espagnole)'; setRep(exampleRep(),'Exemple rechargé.'); };
+  b.dataset.armed=''; b.textContent='Recharger l’exemple (Espagnole)'; document.getElementById('exNotice').hidden=true; setRep(exampleRep(),'Exemple rechargé.'); };
 if(window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>drawBoard());
 
 if(typeof Chess==='undefined'){ document.getElementById('err').textContent='Le module d’échecs n’a pas pu se charger.'; }
 else { let first=false; if(!restore()){ rep=exampleRep(); cur=rep.root; first=true; }
   try{ if(first || !localStorage.getItem('atelier_aide_vue')) document.getElementById('help').open=true; localStorage.setItem('atelier_aide_vue','1'); }catch(e){ document.getElementById('help').open=true; }
+  if(rep.isEx && rep.exv!==EXV){
+    // ancien exemple non modifié : on passe à la nouvelle version en gardant jugements, évaluations et réglages
+    const nx=exampleRep(), keys=new Set(allNodes(nx.root).map(x=>lineSans(x).join(' ')));
+    const untouched=allNodes().every(x=>keys.has(lineSans(x).join(' ')));
+    if(untouched){ const keep={evals:rep.evals,engine:rep.engine,judgeFirst:rep.judgeFirst,side:rep.side}; const path=lineSans(cur);
+      rep=nx; Object.assign(rep,keep); cur=rep.root; for(const sm of path){ const k=cur.kids.find(x=>x.san===sm); if(!k) break; cur=k; } save(); }
+    else document.getElementById('exNotice').hidden=false; }
   renderFiche(); renderAll(); }
+
 </script>
