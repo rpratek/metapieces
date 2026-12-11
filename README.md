@@ -2,6 +2,13 @@
 
 *English summary.* Companion repository for the book **Les Métapièces** (Richard Pratek, in preparation). The book argues that a chess piece has no fixed value: what counts is what it produces in cooperation with the others (a *Metapiece*, from a single piece to groups of five). This repository holds (1) an application that turns any PGN game into an interactive page showing, move by move, the squares each piece controls, the king's flight squares and what each move gains or loses; (2) two worked examples, Carlsen – Nakamura (the book's running example) and Fontaine – Vachier-Lagrave; (3) the Python scripts and the research report behind the measurements quoted in the book; (4) the diagram tools. The measurements are correlations on real games, not proofs. **Redo these measurements, contradict them, propose better, and share.**
 
+## Essayer en ligne (sans rien installer)
+- [La Salle de Bal](https://rpratek.github.io/metapieces/salle_de_bal/salle_de_bal.html) : suivre une partie coup par coup.
+- [L'Atelier du répertoire](https://rpratek.github.io/metapieces/atelier/atelier_repertoire.html) : construire un répertoire et s'entraîner à la routine en quatre étapes.
+- [Pourquoi ce verdict ?](https://rpratek.github.io/metapieces/demonstrateur/pourquoi_ce_verdict.html) : le démonstrateur.
+
+Les pages fonctionnent aussi hors ligne : téléchargez le fichier et ouvrez-le d'un double-clic.
+
 ## Le livre en quelques lignes
 **Les Métapièces** est un livre en trois parties :
 - **Livre I, les origines** : le jeu et ses pièces dans l'histoire, de Jacques de Cessoles (vers 1300) à la montée en puissance de la Dame ;
@@ -11,7 +18,7 @@
 Son idée centrale : **une pièce n'a pas de valeur fixe**. L'échelle 1-3-5-9 dit ce qu'une pièce vaut sur le papier ; le livre propose de regarder ce qu'elle **produit** dans une configuration donnée. Un groupe de pièces qui coopèrent est une **Métapièce**, du Monôme au Pentanôme. Trois notions la portent :
 - le **Couple Moteur** de la Métapièce : **puissance × coopération × embrayage**. Une grande puissance ne sert à rien si la défense empêche de la transmettre (la Ferrari et la tondeuse) ;
 - le **Territoire** et le **flux** : l'ensemble des cases que les pièces contrôlent, et ce que chaque coup gagne ou perd ;
-- l'**unification de la stratégie et de la tactique** (§ 2.6, « le chaînon manquant »).
+- l'**unification de la stratégie et de la tactique** (§ 2.5, « la Métapièce fait le lien »).
 
 L'image du livre est celle d'une **salle de bal** : chaque pièce de la Métapièce est un lustre qui éclaire les cases qu'elle contrôle ; là où les lumières convergent, le Roi adverse n'a plus que des zones d'ombre pour fuir. L'application met cette image en mouvement.
 
@@ -24,12 +31,15 @@ Le livre cite des mesures sur des parties réelles et un exemple fil rouge (§ 5
 Partie du Speed Chess Championship 2023, résultat ½-½ selon le fichier. Aux coups 40 à 44, les Blancs sacrifient deux Tours : 40.Txc5+ bxc5 41.Tc7+ Rxc7 42.Dxc5+ Rb7 43.Dd5+ Rb8 44.Fe5+. Le dossier `exemples/carlsen_nakamura/` contient la partie, la **page de l'application** (à ouvrir d'un double-clic), le script qui reproduit le tableau et les trois diagrammes du livre, et une page d'explication. Un second exemple, Fontaine – Vachier-Lagrave (championnat de France 2007), est dans `exemples/fontaine_mvl/`.
 
 ## La Salle de Bal (sans installation)
-`salle_de_bal/salle_de_bal.html` : une page autonome, à ouvrir d'un double-clic dans un navigateur (connexion Internet nécessaire au premier chargement). Collez une partie (notation française ou anglaise), ouvrez un fichier PGN ou une position FEN, et suivez coup par coup : le Territoire de chaque camp, les pièces actives, la balance des cases conquises, le verdict autour du Roi adverse, le Roi traqué, l'estocade, le Couple Moteur, l'**Indice Métapièce** et sa courbe ; quand le Roi adverse n'a plus de case de fuite, elle cherche le coup de grâce (mat immédiat, échecs possibles, pièce à amener) ou signale que le mat est impossible. Le bouton « Métapièces » nomme les configurations du catalogue (B1 à B13, T1 à T8, S1 à S4) : la coalition qui frappe le Roi adverse, entourée sur l'échiquier, et les Métapièces de structure (batteries, Aqueduc, Trône de la Crête, Convoi Royal, pions liés, paire de Fous). Le bouton « Motifs » dessine la boîte où le Roi adverse est enfermé, les murs, remparts et couloirs, et reconnaît les structures de pions classiques (Carlsbad, pion-dame isolé, Stonewall…) avec leur plan typique ; le code ECO de l'ouverture s'affiche au-dessus des coups. Ces mesures comptent les pièces sans tenir compte de leur valeur : elles indiquent où regarder, elles ne remplacent pas le calcul.
+`salle_de_bal/salle_de_bal.html` : une page autonome, à ouvrir d'un double-clic dans un navigateur. Collez une partie (notation française ou anglaise), ouvrez un fichier PGN ou une position FEN, et suivez coup par coup : le Territoire de chaque camp, les pièces actives, la balance des cases conquises, le verdict autour du Roi adverse, le Roi traqué, l'estocade, le Couple Moteur, l'**Indice Métapièce** et sa courbe ; quand le Roi adverse n'a plus de case de fuite, elle cherche le coup de grâce (mat immédiat, échecs possibles, pièce à amener) ou signale que le mat est impossible. Le bouton « Métapièces » nomme les configurations du catalogue (B1 à B13, T1 à T8, S1 à S4) : la coalition qui frappe le Roi adverse, entourée sur l'échiquier, et les Métapièces de structure (batteries, Aqueduc, Trône de la Crête, Convoi Royal, pions liés, paire de Fous). Le bouton « Motifs » dessine la boîte où le Roi adverse est enfermé, les murs, remparts et couloirs, et reconnaît les structures de pions classiques (Carlsbad, pion-dame isolé, Stonewall…) avec leur plan typique ; le code ECO de l'ouverture s'affiche au-dessus des coups. Ces mesures comptent les pièces sans tenir compte de leur valeur : elles indiquent où regarder, elles ne remplacent pas le calcul.
 
-Crédits (Salle de Bal et Atelier du répertoire) : règles du jeu par [chess.js](https://github.com/jhlywa/chess.js) (licence BSD) ; codes ECO et noms d'ouvertures par [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) (domaine public, CC0).
+Crédits (Salle de Bal et Atelier du répertoire) : règles du jeu par [chess.js](https://github.com/jhlywa/chess.js) (licence BSD) ; codes ECO et noms d'ouvertures par [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) (domaine public, CC0) ; moteur [Stockfish](https://stockfishchess.org) 10 via [stockfish.js](https://github.com/nmrugg/stockfish.js) (licence GPL v3, texte dans `atelier/licences/`), intégré à l'Atelier et au démonstrateur.
 
 ## L'Atelier du répertoire (sans installation)
 `atelier/atelier_repertoire.html` : une page autonome pour construire et comprendre un répertoire d'ouvertures par la coopération des pièces. Elle s'adresse au joueur qui se forme et à son entraîneur.
+
+- **La routine en quatre étapes**, en onglets : 1 Observer (ce qui a changé, les menaces, l'initiative), 2 Mon plan (quelle Métapièce, les cases d'accueil), 3 Mon coup (les coups forcés d'abord), 4 Vérifier (le coup sert-il le plan, est-il sûr, que donne l'échange). Un bandeau indique toujours votre camp et qui a le trait.
+- **Évaluation par le moteur Stockfish**, intégré à la page, pour comparer votre jugement.
 
 - **Arborescence** des coups, à déplier et replier ; un coup s'ajoute en cliquant sur l'échiquier ou en le tapant (notation française ou anglaise) ; annotations (!, ?, ?!, « redoutée ») ; mise en ligne principale.
 - **Transpositions** reconnues par la position : un même commentaire pour tous les ordres de coups qui y mènent.
@@ -43,6 +53,7 @@ Un exemple est fourni : **l'Espagnole** (fermée, Ouverte, gambit Marshall et an
 ## Contenu du dépôt
 - **`salle_de_bal/`** : la Salle de Bal, page autonome (voir plus haut).
 - **`atelier/`** : l'Atelier du répertoire, page autonome (voir plus haut).
+- **`demonstrateur/`** : « Pourquoi ce verdict ? », page autonome.
 - **`application/`** : le programme `metapiece_territoire.py` et ses deux tests de validation (`valider_fuites.py`, `valider_fleches.py`).
 - **`exemples/`** : les deux parties, leurs pages HTML et leurs explications.
 - **`recherche/`** : le dossier de recherche (version 2, PDF et Word) et les scripts des mesures, avec leur guide d'utilisation.
