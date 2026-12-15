@@ -92,6 +92,8 @@ details>summary{cursor:pointer;color:var(--muted);font-size:.9rem}
 .tabs button[aria-selected="true"]{background:var(--btn-on);color:var(--btn-on-fg)}
 .tabpanel{max-height:52vh;overflow:auto}
 .tabpanel[hidden]{display:none}
+body.decouverte .adv{display:none!important}
+body:not(.decouverte) .deconly{display:none!important}
 @media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}.leftcol{position:static}.leftcol svg#board{max-width:100%}.tabpanel{max-height:none}.tree{max-height:60vh}}
 .tip{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;border:1px solid var(--line);background:var(--btn);color:var(--muted);font:600 12px var(--body);cursor:pointer;vertical-align:middle;margin-left:4px;padding:0;user-select:none}
 .tip:hover,.tip.on{background:var(--btn-on);color:var(--btn-on-fg)}
@@ -129,7 +131,7 @@ a.mpl{color:inherit;text-decoration:underline dotted;cursor:pointer}
       <button id="next" aria-label="Coup suivant (ligne principale)">▶</button>
       <button id="flip" aria-label="Retourner l'échiquier">⇅</button>
     </div>
-    <div class="curvebox"><div class="curvecap" id="curvecap">Courbe de la ligne — cliquez pour aller au coup</div>
+    <div class="curvebox adv"><div class="curvecap" id="curvecap">Courbe de la ligne — cliquez pour aller au coup</div>
       <svg id="curve" viewBox="0 0 520 130" role="img" aria-label="Courbe de la ligne"></svg>
       <div class="row" style="margin-top:4px">
         <div class="seg" id="cmeas"><button data-cm="imt" aria-pressed="true">Indice</button><button data-cm="terr">Territoire</button><button data-cm="mob">Mobilité</button></div>
@@ -142,7 +144,7 @@ a.mpl{color:inherit;text-decoration:underline dotted;cursor:pointer}
       <button id="playBtn">Jouer</button>
     </div>
     <div class="err" id="err"></div>
-      <details class="small" style="margin-top:8px"><summary>Réglages de l’échiquier</summary>
+      <details class="small adv" style="margin-top:8px"><summary>Réglages de l’échiquier</summary>
         <div class="label">Éclairage</div>
         <div class="seg" id="sides">
           <button data-side="w">Territoire blanc</button>
@@ -160,6 +162,8 @@ a.mpl{color:inherit;text-decoration:underline dotted;cursor:pointer}
 
   <div class="rightcol">
     <div class="card tabcard">
+      <div class="row" style="margin:6px 0 0;justify-content:flex-end"><button id="modeBtn" class="small"></button></div>
+      <div class="deconly small" style="margin:6px 0;padding:8px 10px;border-left:3px solid #2e7d32;background:#f1f7f1"><b>Mode Découverte.</b> 1. Choisissez votre camp. 2. Jouez un coup : cliquez sur une pièce puis sur sa case. 3. Lisez les onglets dans l’ordre : Observer, Mon plan, Mon coup, Vérifier. Pour commencer en douceur : l’onglet « Parcours » suit une partie modèle pas à pas.</div>
       <div id="sideBanner" style="margin:6px 0;padding:8px 10px;border-radius:6px;background:#f3efe4;font-size:15px"></div>
       <div class="tabs" role="tablist" id="tabs">
         <button role="tab" data-tab="tour" id="tab-tour" hidden>Parcours</button>
@@ -167,7 +171,7 @@ a.mpl{color:inherit;text-decoration:underline dotted;cursor:pointer}
         <button role="tab" data-tab="plan">2 · Mon plan</button>
         <button role="tab" data-tab="coup">3 · Mon coup</button>
         <button role="tab" data-tab="verif">4 · Vérifier</button>
-        <button role="tab" data-tab="com">Commentaire</button>
+        <button role="tab" data-tab="com" class="adv">Commentaire</button>
       </div>
       <div class="tabpanel" data-panel="tour"><div id="tourBox"></div></div>
       <div class="tabpanel" data-panel="obs">
@@ -177,7 +181,7 @@ a.mpl{color:inherit;text-decoration:underline dotted;cursor:pointer}
       <div id="flags"></div>
       <div class="label">Que menace l’adversaire ? Qui a l’initiative ? <span class="tip" data-tip="threats">?</span></div>
       <div id="threats"></div>
-      <div class="label">Mon jugement de la position</div>
+      <div class="adv"><div class="label">Mon jugement de la position</div>
       <div class="seg" id="judge"><button data-j="±" title="Blancs nettement mieux">±</button><button data-j="+=" title="Blancs un peu mieux">+=</button><button data-j="=" title="Égalité">=</button><button data-j="=+" title="Noirs un peu mieux">=+</button><button data-j="∓" title="Noirs nettement mieux">∓</button><span class="tip" data-tip="judge">?</span></div>
 
 
@@ -193,7 +197,7 @@ a.mpl{color:inherit;text-decoration:underline dotted;cursor:pointer}
       <div class="label">Métapièces <span class="tip" data-tip="mps">?</span></div>
       <div id="mps"></div>
       </details>
-      </div>
+      </div></div>
       <div class="tabpanel" data-panel="plan"><div id="planBox"></div></div>
       <div class="tabpanel" data-panel="coup"><div id="forcedBox"></div></div>
       <div class="tabpanel" data-panel="verif"><div id="verifBox"></div><div id="candBox"></div></div>
@@ -212,7 +216,7 @@ a.mpl{color:inherit;text-decoration:underline dotted;cursor:pointer}
       </div>
     </div>
 
-    <div class="card treecard">
+    <div class="card treecard adv">
       <h2 style="margin-bottom:6px">Arborescence <span class="tip" data-tip="tree">?</span></h2>
   <div class="row" style="margin-bottom:8px">
     <span class="small">Camp du répertoire :</span>
@@ -225,7 +229,7 @@ a.mpl{color:inherit;text-decoration:underline dotted;cursor:pointer}
   </div>
 </div>
 
-<details class="card" id="help" style="margin-top:20px">
+<details class="card adv" id="help" style="margin-top:20px">
   <summary style="font-family:var(--display);font-size:1.25rem;color:var(--fg)">Premiers pas — comment utiliser l’Atelier</summary>
   <ol style="margin:10px 0 4px;padding-left:1.3em;line-height:1.6">
     <li><b>La méthode en quatre étapes.</b> Les onglets numérotés suivent l’ordre d’une réflexion complète. <b>1 · Observer</b> : ce qui a changé, ce que menace l’adversaire, qui a l’initiative, puis votre jugement. <b>2 · Mon plan</b> : trois clics (quelle Métapièce, quel secteur, ce qui lui manque). <b>3 · Mon coup</b> : d’abord les coups forcés, puis votre choix. <b>4 · Vérifier</b> : le coup sert-il votre plan, est-il sûr, que change l’échange, garde-t-il l’initiative ? L’objectif : une évaluation de la position de plus en plus fiable, sécurisante et performante.</li>
@@ -245,7 +249,7 @@ a.mpl{color:inherit;text-decoration:underline dotted;cursor:pointer}
 </details>
 
 <div class="grid" style="margin-top:20px">
-  <div class="card">
+  <div class="card adv">
     <h2>Fiche du répertoire</h2>
     <div class="label">Nom</div>
     <input type="text" id="repName" style="width:100%;box-sizing:border-box">
@@ -256,7 +260,7 @@ a.mpl{color:inherit;text-decoration:underline dotted;cursor:pointer}
     <div class="label">Cases clés des Noirs</div>
     <input type="text" id="keysB" placeholder="e4 d4" style="width:100%;box-sizing:border-box">
   </div>
-  <div class="card">
+  <div class="card adv">
     <h2>Fichiers <span class="tip" data-tip="files">?</span></h2>
 
     <div class="row">
@@ -3325,4 +3329,15 @@ else { let first=false; if(!restore()){ rep=exampleRep(); cur=rep.root; first=tr
   let t0=null; try{ t0=localStorage.getItem('atelier_onglet'); }catch(e){}
   setTab(t0 || (document.getElementById('tab-tour').hidden?'obs':'tour')); }
 
+
+// Mode Découverte : interface réduite à la routine
+(function(){ let dec=true; try{ dec=localStorage.getItem('atelierMode')!=='complet'; }catch(e){}
+  const btn=document.getElementById('modeBtn');
+  function apply(){ document.body.classList.toggle('decouverte',dec);
+    btn.textContent=dec?'Mode complet (toutes les fonctions)':'Mode Découverte (l’essentiel)';
+    btn.title=dec?'Afficher les mesures, le moteur, l’arborescence et les fichiers':'Ne garder que l’échiquier et la routine en quatre étapes';
+    if(dec && (curTab==='com')) setTab('obs');
+    try{ localStorage.setItem('atelierMode',dec?'decouverte':'complet'); }catch(e){} }
+  btn.onclick=()=>{ dec=!dec; apply(); };
+  apply(); })();
 </script>

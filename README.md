@@ -39,6 +39,7 @@ Crédits (Salle de Bal et Atelier du répertoire) : règles du jeu par [chess.js
 `atelier/atelier_repertoire.html` : une page autonome pour construire et comprendre un répertoire d'ouvertures par la coopération des pièces. Elle s'adresse au joueur qui se forme et à son entraîneur.
 
 - **La routine en quatre étapes**, en onglets : 1 Observer (ce qui a changé, les menaces, l'initiative), 2 Mon plan (quelle Métapièce, les cases d'accueil), 3 Mon coup (les coups forcés d'abord), 4 Vérifier (le coup sert-il le plan, est-il sûr, que donne l'échange). Un bandeau indique toujours votre camp et qui a le trait.
+- **Mode Découverte**, actif à l'ouverture : seuls l'échiquier et la routine en quatre étapes sont affichés ; le bouton « Mode complet » fait apparaître les mesures, le moteur, l'arborescence et les fichiers.
 - **Évaluation par le moteur Stockfish**, intégré à la page, pour comparer votre jugement.
 
 - **Arborescence** des coups, à déplier et replier ; un coup s'ajoute en cliquant sur l'échiquier ou en le tapant (notation française ou anglaise) ; annotations (!, ?, ?!, « redoutée ») ; mise en ligne principale.
