@@ -2,7 +2,11 @@
 
 *English summary.* Companion repository for the book **Les Métapièces** (Richard Pratek, in preparation). The book argues that a chess piece has no fixed value: what counts is what it produces in cooperation with the others (a *Metapiece*, from a single piece to groups of five). This repository holds (1) an application that turns any PGN game into an interactive page showing, move by move, the squares each piece controls, the king's flight squares and what each move gains or loses; (2) two worked examples, Carlsen – Nakamura (the book's running example) and Fontaine – Vachier-Lagrave; (3) the Python scripts and the research report behind the measurements quoted in the book; (4) the diagram tools. The measurements are correlations on real games, not proofs. **Redo these measurements, contradict them, propose better, and share.**
 
+## Aucune pièce ne mate seule.
+Sur 1 864 mats de haut niveau, la pièce isolée n'en signe que 2,1 % : le mat est toujours une œuvre collective, celle d'une **Métapièce**. **Le moteur vous donne un chiffre. La Métapièce y ajoute le pourquoi.** Le concept en une page : [concept/CONCEPT.md](concept/CONCEPT.md) (*in English: [concept/CONCEPT_EN.md](concept/CONCEPT_EN.md)*).
+
 ## Essayer en ligne (sans rien installer)
+- [La salle d'entraînement](https://rpratek.github.io/metapieces/entrainement/salle_metapieces.html) : reconnaître les Métapièces sur près de 5 000 positions réelles, quelques coups avant le mat.
 - [La Salle de Bal](https://rpratek.github.io/metapieces/salle_de_bal/salle_de_bal.html) : suivre une partie coup par coup.
 - [L'Atelier du répertoire](https://rpratek.github.io/metapieces/atelier/atelier_repertoire.html) : construire un répertoire et s'entraîner à la routine en quatre étapes.
 - [Pourquoi ce verdict ?](https://rpratek.github.io/metapieces/demonstrateur/pourquoi_ce_verdict.html) : le démonstrateur.
@@ -51,14 +55,22 @@ Crédits (Salle de Bal et Atelier du répertoire) : règles du jeu par [chess.js
 
 Un exemple est fourni : **l'Espagnole** (fermée, Ouverte, gambit Marshall et anti-Marshall, choix des Noirs), commentée par la lutte de chaque camp contre la construction des Métapièces adverses. Ces mesures comptent les pièces sans tenir compte de leur valeur : elles indiquent où regarder, elles ne remplacent pas le calcul.
 
+## La salle d'entraînement (sans installation)
+`entrainement/salle_metapieces.html` : des positions réelles, prises quelques coups avant un mat de haut niveau (archives TWIC 1669 à 1673). On repère d'abord les pièces qui vont mater ensemble, puis on joue le mat ; la page montre ensuite la Métapièce et la zone du Roi qu'elle ferme. Les exercices se choisissent par type (Monôme, Binôme, Trinôme…), par composition (Dame + Tour, Fou + Cavalier…) et par longueur du mat. La suite proposée est celle de la partie : le mat n'était pas forcément le seul possible.
+
+## L'extracteur de Métapièces
+`outils/metapieces_extracteur.py` : à partir d'un fichier PGN ou d'une archive ZIP, il garde les parties terminées par un mat et donne, pour chacune, la coalition du mat (les unités du camp qui mate qui visent le Roi maté ou ses cases voisines), son type, sa composition et la position où la coopération commence (la première à partir de laquelle au moins deux membres de la coalition visent la zone du Roi sans interruption jusqu'au mat). Il produit un tableau CSV, un fichier PGN d'exercices (importable dans une étude Lichess) et un fichier `_salle.json` : ouvert dans la salle d'entraînement (bouton « Ouvrir mes exercices »), il permet de s'exercer sur l'archive de son choix, ses propres parties comprises. Usage : `python3 outils/metapieces_extracteur.py archive.zip` (nécessite `pip install chess`).
+
 ## Contenu du dépôt
+- **`concept/`** : le concept en une page, en français et en anglais, avec le schéma des quatre degrés d'union.
+- **`entrainement/`** : la salle d'entraînement, page autonome (voir plus haut).
 - **`salle_de_bal/`** : la Salle de Bal, page autonome (voir plus haut).
 - **`atelier/`** : l'Atelier du répertoire, page autonome (voir plus haut).
 - **`demonstrateur/`** : « Pourquoi ce verdict ? », page autonome.
 - **`application/`** : le programme `metapiece_territoire.py` et ses deux tests de validation (`valider_fuites.py`, `valider_fleches.py`).
 - **`exemples/`** : les deux parties, leurs pages HTML et leurs explications.
 - **`recherche/`** : le dossier de recherche (version 2, PDF et Word) et les scripts des mesures, avec leur guide d'utilisation.
-- **`outils/`** : l'outil de dessin des diagrammes du livre.
+- **`outils/`** : l'outil de dessin des diagrammes du livre et l'extracteur de Métapièces.
 - **`donnees/`** : à remplir par vous (voir `donnees/LISEZMOI.md`).
 
 ## Démarrage rapide
