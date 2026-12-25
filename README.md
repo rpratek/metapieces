@@ -6,7 +6,7 @@
 Sur 1 864 mats de haut niveau, la pièce isolée n'en signe que 2,1 % : le mat est toujours une œuvre collective, celle d'une **Métapièce**. **Le moteur vous donne un chiffre. La Métapièce y ajoute le pourquoi.** Le concept en une page : [concept/CONCEPT.md](concept/CONCEPT.md) (*in English: [concept/CONCEPT_EN.md](concept/CONCEPT_EN.md)*).
 
 ## Essayer en ligne (sans rien installer)
-- [La salle d'entraînement](https://rpratek.github.io/metapieces/entrainement/salle_metapieces.html) : reconnaître les Métapièces sur près de 5 000 positions réelles, quelques coups avant le mat.
+- [La salle d'entraînement](https://rpratek.github.io/metapieces/entrainement/salle_metapieces.html) : trouver le coup qui unit deux pièces sur la boîte du Roi, puis résoudre des puzzles de mat étiquetés par Métapièce.
 - [La Salle de Bal](https://rpratek.github.io/metapieces/salle_de_bal/salle_de_bal.html) : suivre une partie coup par coup.
 - [L'Atelier du répertoire](https://rpratek.github.io/metapieces/atelier/atelier_repertoire.html) : construire un répertoire et s'entraîner à la routine en quatre étapes.
 - [Pourquoi ce verdict ?](https://rpratek.github.io/metapieces/demonstrateur/pourquoi_ce_verdict.html) : le démonstrateur.
@@ -56,10 +56,12 @@ Crédits (Salle de Bal et Atelier du répertoire) : règles du jeu par [chess.js
 Un exemple est fourni : **l'Espagnole** (fermée, Ouverte, gambit Marshall et anti-Marshall, choix des Noirs), commentée par la lutte de chaque camp contre la construction des Métapièces adverses. Ces mesures comptent les pièces sans tenir compte de leur valeur : elles indiquent où regarder, elles ne remplacent pas le calcul.
 
 ## La salle d'entraînement (sans installation)
-`entrainement/salle_metapieces.html` : des positions réelles, prises quelques coups avant un mat de haut niveau (archives TWIC 1669 à 1673). On repère d'abord les pièces qui vont mater ensemble, puis on joue le mat ; la page montre ensuite la Métapièce et la zone du Roi qu'elle ferme. Les exercices se choisissent par type (Monôme, Binôme, Trinôme…), par composition (Dame + Tour, Fou + Cavalier…) et par longueur du mat. La suite proposée est celle de la partie : le mat n'était pas forcément le seul possible.
+`entrainement/salle_metapieces.html`, en deux volets :
+- **Le coup qui unit** : des positions de parties réelles (archives TWIC 1669 à 1673), juste avant le coup qui unit deux pièces sur la boîte du Roi adverse. On cherche ce coup, puis on regarde la Métapièce grandir jusqu'au mat, et la boîte se remplir et se renforcer, coup après coup.
+- **Puzzles de mat** : environ 9 000 mats forcés en 1 à 5 coups, tirés de la base publique de [Lichess](https://database.lichess.org/) (domaine public, CC0), choisis par niveau ; à la fin, la Métapièce du mat s'affiche.
 
 ## L'extracteur de Métapièces
-`outils/metapieces_extracteur.py` : à partir d'un fichier PGN ou d'une archive ZIP, il garde les parties terminées par un mat et donne, pour chacune, la coalition du mat (les unités du camp qui mate qui visent le Roi maté ou ses cases voisines), son type, sa composition et la position où la coopération commence (la première à partir de laquelle au moins deux membres de la coalition visent la zone du Roi sans interruption jusqu'au mat). Il produit un tableau CSV, un fichier PGN d'exercices (importable dans une étude Lichess) et un fichier `_salle.json` : ouvert dans la salle d'entraînement (bouton « Ouvrir mes exercices »), il permet de s'exercer sur l'archive de son choix, ses propres parties comprises. Usage : `python3 outils/metapieces_extracteur.py archive.zip` (nécessite `pip install chess`).
+`outils/metapieces_extracteur.py` : à partir d'un fichier PGN ou d'une archive ZIP, il garde les parties terminées par un mat et donne, pour chacune, la coalition du mat (les unités du camp qui mate qui visent le Roi maté ou ses cases voisines), son type, sa composition et le coup qui unit : le coup du camp qui mate qui réunit deux membres de la coalition sur la zone du Roi, l'union tenant ensuite sans interruption jusqu'au mat. Il produit un tableau CSV, un fichier PGN d'exercices (importable dans une étude Lichess) et un fichier `_salle.json` : ouvert dans la salle d'entraînement (bouton « Ouvrir mes exercices »), il permet de s'exercer sur l'archive de son choix, ses propres parties comprises. Usage : `python3 outils/metapieces_extracteur.py archive.zip` (nécessite `pip install chess`).
 
 ## Contenu du dépôt
 - **`concept/`** : le concept en une page, en français et en anglais, avec le schéma des quatre degrés d'union.

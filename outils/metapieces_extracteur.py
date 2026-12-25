@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Extracteur de Métapièces — version 1
+Extracteur de Métapièces — version 2
 Richard Pratek, 2026. Outil libre, à code source ouvert.
 
 Lit une archive de parties (fichier .pgn, ou archive .zip contenant des .pgn,
@@ -13,8 +13,10 @@ chacune :
   3. remonte la partie jusqu'au début de la coopération : la première position
      à partir de laquelle au moins deux membres de cette coalition visent la
      zone du Roi adverse sans interruption jusqu'au mat ;
-  4. donne cette position en FEN, avec le camp qui mate au trait, prête à servir
-     d'exercice (« Quelle Métapièce se forme ? »).
+  4. retient le coup qui unit : le coup du camp qui mate qui crée cette union,
+     et donne la position juste avant, prête à servir d'exercice (« Quel coup
+     unit la Métapièce ? »). Les parties où l'union vient d'un coup adverse, ou
+     commence Roi en échec, ne donnent pas d'exercice.
 
 Résultats :
   - un tableau .csv (s'ouvre dans Excel ou LibreOffice) ;
@@ -141,12 +143,20 @@ def analyser(game):
             debut = i
         else:
             break
-    # Position d'exercice : première position de la série avec le camp qui mate au trait
-    ex = debut
-    while ex < len(etats) - 1 and etats[ex][0].turn != mate:
-        ex += 1
-    # au plus tard : la position juste avant le coup du mat (camp qui mate au trait)
-    ex = min(ex, len(etats) - 2)
+    # Le coup qui unit : le coup du camp qui mate qui fait passer de une à deux
+    # pièces de la coalition sur la boîte du Roi (début de la série).
+    # L'exercice commence juste avant ce coup, s'il est joué par le camp qui mate
+    # et si son Roi n'est pas en échec ; sinon la partie ne donne pas d'exercice.
+    init_ok = (len(coalition) >= MIN_UNIS and debut > 0
+               and etats[debut - 1][0].turn == mate
+               and not etats[debut - 1][0].is_check())
+    if init_ok:
+        ex = debut - 1
+    else:
+        ex = debut
+        while ex < len(etats) - 1 and etats[ex][0].turn != mate:
+            ex += 1
+        ex = min(ex, len(etats) - 2)
     b_ex, ident_ex, _ = etats[ex]
     unis_ex = membres_visant(b_ex, mate, zone_du_roi(b_ex, mated), ident_ex) & coalition
 
@@ -158,13 +168,15 @@ def analyser(game):
         "Type": nom_type(len(coalition)),
         "Composition": composition(final, coalition, ident_f),
         "Coup du mat": numero(len(etats) - 1) + san_mat,
-        "Début de la coopération": (numero(ex) + etats[ex][2]) if ex > 0 else "position initiale",
+        "Coup qui unit": (numero(debut) + etats[debut][2]) if init_ok else "",
+        "Exercice": "oui" if init_ok else "non (union créée par l'adversaire, Roi en échec ou Monôme)",
         "Demi-coups avant le mat": len(etats) - 1 - ex,
         "Déjà unis au début": composition(b_ex, unis_ex, ident_ex),
         "FEN début (camp qui mate au trait)": b_ex.fen(),
         "FEN du mat": final.fen(),
         "Coalition (cases au début)": " ".join(chess.square_name(sq) for sq, i in sorted(ident_ex.items()) if i in coalition),
         "_coups_restants": [s for _, _, s in etats[ex + 1:]],
+        "_init_ok": init_ok,
         "_coalition": [chess.square_name(sq) for sq, i in sorted(ident_ex.items()) if i in coalition],
         "_unis": [chess.square_name(sq) for sq, i in sorted(ident_ex.items()) if i in unis_ex],
         "_zone": [chess.square_name(sq) for sq in zone],
@@ -230,8 +242,8 @@ def main():
         w.writerows(lignes)
 
     with open(f_pgn, "w", encoding="utf-8") as f:
-        for i, r in enumerate(lignes, 1):
-            f.write(f'[Event "Exercice {i} : quelle Métapièce se forme ?"]\n')
+        for i, r in enumerate([x for x in lignes if x["_init_ok"]], 1):
+            f.write(f'[Event "Exercice {i} : quel coup unit la Métapièce ?"]\n')
             f.write(f'[White "{r["Blancs"]}"]\n[Black "{r["Noirs"]}"]\n[Date "{r["Date"]}"]\n')
             f.write(f'[Annotator "{r["Type"]} {r["Composition"]}"]\n')
             f.write(f'[SetUp "1"]\n[FEN "{r["FEN début (camp qui mate au trait)"]}"]\n\n')
@@ -246,7 +258,7 @@ def main():
               "s": "w" if r["Camp qui mate"] == "Blancs" else "b", "t": r["Type"], "c": r["Composition"],
               "fen": r["FEN début (camp qui mate au trait)"], "mv": r["_coups_restants"],
               "co": r["_coalition"], "un": r["_unis"], "z": r["_zone"]}
-             for r in lignes if len(r["_coups_restants"]) <= 15]
+             for r in lignes if r["_init_ok"] and len(r["_coups_restants"]) <= 25]
     with open(f_json, "w", encoding="utf-8") as f:
         json.dump(salle, f, ensure_ascii=False, separators=(",", ":"))
 

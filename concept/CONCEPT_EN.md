@@ -59,10 +59,10 @@ Coexisting is not cooperating. The Metapiece begins at the third degree, **colla
 
 | Tool | What you do |
 |---|---|
-| **Training room** (`entrainement/salle_metapieces.html`) | Real positions a few moves before mate: spot the pieces that will mate together, then play the mate. Nearly 5,000 exercises, filtered by type of Metapiece. |
+| **Training room** (`entrainement/salle_metapieces.html`) | Two parts: in real games, find the move that unites two pieces on the king's box, then watch the Metapiece grow until mate; and solve about 9,000 Lichess mate puzzles, labelled by Metapiece. |
 | **Repertoire workshop** (`atelier/atelier_repertoire.html`) | Build an opening repertoire by reading what each move builds or prevents; a guided tour for beginners. |
 | **Ballroom** (`salle_de_bal/salle_de_bal.html`) | Follow a game move by move: territory, hunted king, named Metapieces. |
-| **Extractor** (`outils/metapieces_extracteur.py`) | Pull every mate from a PGN archive, with its Metapiece and the position where cooperation begins. |
+| **Extractor** (`outils/metapieces_extracteur.py`) | Pull every mate from a PGN archive, with its Metapiece and the move that unites, then practise it in the training room. |
 
 The pages open with a double click, no installation needed. Their interface is in French.
 

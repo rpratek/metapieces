@@ -57,10 +57,10 @@ Coexister n'est pas coopérer. La Métapièce commence au troisième degré, la 
 
 | Outil | Ce qu'on y fait |
 |---|---|
-| **Salle d'entraînement** (`entrainement/salle_metapieces.html`) | Des positions réelles, quelques coups avant un mat : repérez les pièces qui vont mater ensemble, puis jouez le mat. Près de 5 000 exercices, filtrables par type de Métapièce. |
+| **Salle d'entraînement** (`entrainement/salle_metapieces.html`) | Deux volets : trouver, dans des parties réelles, le coup qui unit deux pièces sur la boîte du Roi, puis la regarder grandir jusqu'au mat ; et résoudre environ 9 000 puzzles de mat Lichess, étiquetés par Métapièce. |
 | **Atelier du répertoire** (`atelier/atelier_repertoire.html`) | Construire un répertoire d'ouvertures en lisant ce que chaque coup construit ou empêche ; un parcours guidé pour débutant. |
 | **Salle de Bal** (`salle_de_bal/salle_de_bal.html`) | Suivre une partie coup par coup : Territoire, Roi traqué, Métapièces nommées. |
-| **Extracteur** (`outils/metapieces_extracteur.py`) | Tirer d'une archive PGN tous les mats, leur Métapièce et la position où la coopération commence. |
+| **Extracteur** (`outils/metapieces_extracteur.py`) | Tirer d'une archive PGN tous les mats, leur Métapièce et le coup qui unit, puis s'y exercer dans la salle. |
 
 Les pages s'ouvrent d'un double-clic, sans installation.
 
